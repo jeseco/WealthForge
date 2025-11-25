@@ -1,0 +1,52 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class CameraController : MonoBehaviour
+{
+	[Header("Movement and Rotation Speed")]
+	[SerializeField] private float m_MoveSpeed = 10f;
+	[SerializeField] private float m_RotationSpeed = 100f;
+
+	[Header("Camera Bounds")]
+	[SerializeField] private Vector3 m_MinBounds;
+	[SerializeField] private Vector3 m_MaxBounds;
+	[SerializeField] private float m_DefaultHeight;
+
+	private Vector3 m_DragOrigin;
+	private CharacterController m_Controller;
+	private Vector3 m_MovementInput;
+	private Vector3 m_Velocity;
+	private bool m_IsBeingDragged;
+
+	private void Start()
+	{
+		m_Controller = GetComponent<CharacterController>();
+	}
+
+	private void Update()
+	{
+		Vector3 newPosition = transform.position;
+		newPosition.x = newPosition.x + m_MovementInput.x * m_MoveSpeed * Time.deltaTime;
+		newPosition.y = m_DefaultHeight;
+		newPosition.z = newPosition.z + m_MovementInput.y * m_MoveSpeed * Time.deltaTime;
+
+
+		newPosition.x = Mathf.Clamp(newPosition.x, m_MinBounds.x, m_MaxBounds.x);
+		newPosition.z = Mathf.Clamp(newPosition.z, m_MinBounds.z, m_MaxBounds.z);
+
+		transform.position = newPosition;
+
+		//Vector3 move = new Vector3(m_MovementInput.x, 0, m_MovementInput.z);
+		//m_Controller.Move(move * m_MoveSpeed * Time.deltaTime);
+	}
+
+	public void OnMove(InputAction.CallbackContext context)
+	{
+		m_MovementInput = context.ReadValue<Vector2>();
+	}
+
+	public void OnRightClick(InputAction.CallbackContext context)
+	{
+		m_IsBeingDrag = true;
+	}
+}
