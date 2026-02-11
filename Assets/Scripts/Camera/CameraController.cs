@@ -20,6 +20,7 @@ public class CameraController : MonoBehaviour
 	private CharacterController m_Controller;
 	private Vector2 m_MovementInput;
 	private bool m_IsBeingDragged = false;
+	private float m_RotationVelocity = 0f;
 
 	Vector2 m_LastDragInput = Vector2.zero;
 
