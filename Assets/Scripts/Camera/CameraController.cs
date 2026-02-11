@@ -20,9 +20,8 @@ public class CameraController : MonoBehaviour
 	private CharacterController m_Controller;
 	private Vector2 m_MovementInput;
 	private bool m_IsBeingDragged = false;
-	private float m_RotationVelocity = 0f;
 
-	private Vector2 m_LastDragInput = Vector2.zero;
+	Vector2 m_LastDragInput = Vector2.zero;
 
 	private void Start()
 	{
@@ -62,7 +61,6 @@ public class CameraController : MonoBehaviour
 	public void OnMove(InputAction.CallbackContext context)
 	{
 		m_MovementInput = context.ReadValue<Vector2>();
-		Debug.Log($"Movement input: {m_MovementInput}");
 	}
 
 	public void OnBeginDrag(InputAction.CallbackContext context)
@@ -74,19 +72,19 @@ public class CameraController : MonoBehaviour
 	public void OnStopDrag(InputAction.CallbackContext context)
 	{
 		m_IsBeingDragged = false;
-		m_LastDragInput = Vector2.zero;
 	}
 
 	public void OnDrag(InputAction.CallbackContext context)
 	{
 		Vector2 dragInput = context.ReadValue<Vector2>();
-		Vector2 delta = dragInput - m_LastDragInput;
-		m_LastDragInput = dragInput;
 
 		if (m_IsBeingDragged)
 		{
-			float targetVelocity = dragInput.x * m_DragSensitivity;
-			m_RotationVelocity = Mathf.Lerp(m_RotationVelocity, targetVelocity, m_RotationSmoothFactor);
+			Vector2 mouseDelta = m_LastDragInput - dragInput;
+			m_LastDragInput = dragInput;
+			float targetVelocity = mouseDelta.x * m_DragSensitivity;
+			m_RotationVelocity = Mathf.Lerp(m_RotationVelocity, targetVelocity, m_RotationSmoothFactor * Time.deltaTime);
+			Debug.Log($"Mouse delta = {mouseDelta} | Last drag input = {m_LastDragInput} | drag input = {dragInput} | Rotation velocity = {m_RotationVelocity}");
 		}
 	}
 }
