@@ -21,6 +21,8 @@ public class CameraController : MonoBehaviour
 	private Vector2 m_MovementInput;
 	private bool m_IsBeingDragged = false;
 
+	private float m_CameraRotationBuffer = 0f;
+
 	Vector2 m_LastDragInput = Vector2.zero;
 
 	private void Start()
@@ -46,16 +48,14 @@ public class CameraController : MonoBehaviour
 		Vector3 allowedDelta = targetPosition - transform.position;
 		m_Controller.Move(allowedDelta);
 
-		if (Mathf.Abs(m_RotationVelocity) > 0.0001f)
+		if (Mathf.Abs(m_CameraRotationBuffer) >= 1f && m_IsBeingDragged)
 		{
-			float degreesThisFrame = m_RotationVelocity * m_RotationSpeed * Time.deltaTime;
+			float degreesThisFrame = m_CameraRotationBuffer * m_RotationSpeed * Time.deltaTime * m_RotationSmoothFactor;
+			m_CameraRotationBuffer -= degreesThisFrame;
 			transform.Rotate(0f, degreesThisFrame, 0f, Space.World);
 		}
-
-		if (!m_IsBeingDragged)
-		{
-			m_RotationVelocity = Mathf.MoveTowards(m_RotationVelocity, 0f, m_RotationInertia * Time.deltaTime);
-		}
+		else
+			m_CameraRotationBuffer = 0f;
 	}
 
 	public void OnMove(InputAction.CallbackContext context)
@@ -72,6 +72,7 @@ public class CameraController : MonoBehaviour
 	public void OnStopDrag(InputAction.CallbackContext context)
 	{
 		m_IsBeingDragged = false;
+		m_CameraRotationBuffer = 0f;
 	}
 
 	public void OnDrag(InputAction.CallbackContext context)
@@ -80,11 +81,12 @@ public class CameraController : MonoBehaviour
 
 		if (m_IsBeingDragged)
 		{
-			Vector2 mouseDelta = m_LastDragInput - dragInput;
-			m_LastDragInput = dragInput;
-			float targetVelocity = mouseDelta.x * m_DragSensitivity;
-			m_RotationVelocity = Mathf.Lerp(m_RotationVelocity, targetVelocity, m_RotationSmoothFactor * Time.deltaTime);
-			Debug.Log($"Mouse delta = {mouseDelta} | Last drag input = {m_LastDragInput} | drag input = {dragInput} | Rotation velocity = {m_RotationVelocity}");
+			if (m_LastDragInput != dragInput)
+			{
+				Vector2 mouseDelta = m_LastDragInput - dragInput;
+				m_LastDragInput = dragInput;
+				m_CameraRotationBuffer += mouseDelta.x * m_DragSensitivity;
+			}
 		}
 	}
 }
