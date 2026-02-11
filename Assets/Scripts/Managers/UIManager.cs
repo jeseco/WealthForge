@@ -28,12 +28,6 @@ public class UIManager : MonoBehaviour
 		UpdateCalendar(0);
 	}
 
-	private void OnDestroy()
-	{
-		if (TimeManager.Instance?.service?.currentMinute != null)
-			TimeManager.Instance.service.currentMinute.RemoveListener(UpdateCalendar);
-	}
-
 	public void UpdateCalendar(int minutes)
 	{
 		int year = TimeManager.Instance.service.CurrentTime.Year;

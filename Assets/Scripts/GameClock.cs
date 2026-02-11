@@ -16,11 +16,6 @@ public class GameClock
         return m_StartYear + (m_GameMinutesPassed / m_MinPerYear);
     }
 
-    void OnDestroy()
-    {
-        Debug.Log("GameClockDestroyed");
-    }
-
     public int GetMonth()
     {
         int totalDaysPassed = m_GameMinutesPassed / m_MinPerDay;

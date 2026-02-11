@@ -26,12 +26,12 @@
                 },
                 {
                     "name": "BeginDrag",
-                    "type": "Button",
+                    "type": "Value",
                     "id": "6c6d0f82-3ebc-4b77-ae2a-1ab68eb1a758",
-                    "expectedControlType": "",
+                    "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": false
+                    "initialStateCheck": true
                 },
                 {
                     "name": "StopDrag",
@@ -46,8 +46,8 @@
             "bindings": [
                 {
                     "name": "",
-                    "id": "407467ea-fc24-436f-9792-3ffdd6eda8a4",
-                    "path": "<Mouse>/delta",
+                    "id": "3bcbfe42-ac8a-4beb-a7be-ec2d4552dec1",
+                    "path": "<Mouse>/position",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -111,15 +111,37 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "",
-                    "id": "e4e72610-2d15-4631-b612-5481fc37060f",
+                    "name": "One Modifier",
+                    "id": "69f41136-1b64-4102-a36b-1c8e6e068f88",
+                    "path": "OneModifier",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "BeginDrag",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "modifier",
+                    "id": "a4564f47-5c1c-4678-b826-b3e59756b997",
                     "path": "<Mouse>/rightButton",
-                    "interactions": "Hold(duration=0.01)",
+                    "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "BeginDrag",
                     "isComposite": false,
-                    "isPartOfComposite": false
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "binding",
+                    "id": "ba9132fc-7a8b-45d5-8da3-c9445f8d5f8d",
+                    "path": "<Mouse>/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "BeginDrag",
+                    "isComposite": false,
+                    "isPartOfComposite": true
                 },
                 {
                     "name": "",
